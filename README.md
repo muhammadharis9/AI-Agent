@@ -49,6 +49,17 @@ At a high level, the agent is designed to help with:
 6. (Optional) Agent triggers a phone call confirmation / reminder workflow.
 
 
+```mermaid
+  U[User] --> A[Appointment Agent]
+  A --> Q[Clarify details]
+  Q --> V{Validate constraints}
+  V -->|OK| B[Create/Update Appointment]
+  V -->|Need more info| Q
+  B --> C[Confirm to user]
+  B --> P[Optional: Phone call workflow]
+```
+
+
 # Run it locally (copy-paste)
 
 ### Prerequisites
@@ -68,13 +79,3 @@ pip install uv
 # Create virtual env + install dependencies from lockfile
 uv venv
 uv sync
-
-```mermaid
-flowchart LR
-  U[User] --> A[Appointment Agent]
-  A --> Q[Clarify details]
-  Q --> V{Validate constraints}
-  V -->|OK| B[Create/Update Appointment]
-  V -->|Need more info| Q
-  B --> C[Confirm to user]
-  B --> P[Optional: Phone call workflow]
