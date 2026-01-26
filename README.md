@@ -57,8 +57,6 @@ flowchart LR
   V -->|Need more info| Q
   B --> C[Confirm to user]
   B --> P[Optional: Phone call workflow]
-
-
 ### Prerequisites
 - Python 3.10+  
 - macOS / Linux / WSL (Windows PowerShell users can still follow, but easiest is WSL)
