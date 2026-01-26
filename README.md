@@ -57,3 +57,24 @@ flowchart LR
   V -->|Need more info| Q
   B --> C[Confirm to user]
   B --> P[Optional: Phone call workflow]
+
+
+# Run it locally (copy-paste)
+
+### Prerequisites
+- Python 3.10+  
+- macOS / Linux / WSL (Windows PowerShell users can still follow, but easiest is WSL)
+
+### 1) Clone + install dependencies (uv recommended)
+
+```bash
+git clone https://github.com/muhammadharis9/Appointment-Agent.git
+cd Appointment-Agent
+
+# Install uv (fast python package manager)
+python -m pip install --upgrade pip
+pip install uv
+
+# Create virtual env + install dependencies from lockfile
+uv venv
+uv sync
