@@ -1,44 +1,46 @@
-# AI-Agent
+# Appointment-Agent
 
-# Appointment-Agent 🤖📅
+A Python project scaffold for an **AI-powered appointment assistant** with scripts to **create/update an assistant** and (optionally) run a **phone-call workflow**.
 
-A lightweight Python starter project for an **AI-powered appointment assistant** — with helper scripts to **create/update an assistant** and (optionally) **trigger a phone-call flow**.
-
-This repository currently contains the following key entry points: `main.py`, `create_assistant.py`, `upgrade_tools.py`, `build_phone_call.py`, and `call_me.py` (plus `pyproject.toml`, `uv.lock`, and `template.sh`). :contentReference[oaicite:0]{index=0}
-
----
-
-## What this project is for
-
-Use this repo as a foundation for an appointment-booking agent that can:
-
-- Talk to a user (chat/CLI) to collect appointment intent (date/time, reason, contact details)
-- Apply rules (business hours, duration, conflicts, timezone)
-- Confirm the booking and store it in *your* chosen system (calendar/CRM/database)
-- Optionally initiate a phone-call experience using a voice provider (the repo includes “phone call” helper scripts)
-
-> Because the code contents aren’t visible in the GitHub view available here, this README documents the **intended structure** based on the repository’s files and provides a solid “production-style” README you can paste now, then fine-tune once you confirm your exact tools/providers. :contentReference[oaicite:1]{index=1}
+This repository includes these entry points:
+- `main.py`
+- `create_assistant.py`
+- `upgrade_tools.py`
+- `build_phone_call.py`
+- `call_me.py`
+- `pyproject.toml`, `uv.lock`, `template.sh`
 
 ---
 
-## Repository layout
+## What it does
 
-| File | Purpose (high level) |
-|------|-----------------------|
-| `main.py` | Main entry point to run the agent locally (CLI/dev runner). :contentReference[oaicite:2]{index=2} |
-| `create_assistant.py` | One-time setup script to create/register an assistant. :contentReference[oaicite:3]{index=3} |
-| `upgrade_tools.py` | Update the assistant’s tools/schema/prompts after you iterate. :contentReference[oaicite:4]{index=4} |
-| `build_phone_call.py` | Build the payload/config for a phone call workflow. :contentReference[oaicite:5]{index=5} |
-| `call_me.py` | Trigger a call (e.g., to test the voice flow quickly). :contentReference[oaicite:6]{index=6} |
-| `pyproject.toml` + `uv.lock` | Python packaging + locked dependencies (uv workflow). :contentReference[oaicite:7]{index=7} |
-| `template.sh` | Convenience shell script (commonly used for env vars/run shortcuts). :contentReference[oaicite:8]{index=8} |
+At a high level, the agent is designed to help with:
+- **Booking** an appointment (collect intent + time preferences + contact info)
+- **Rescheduling** an appointment
+- **Canceling** an appointment
+- (Optional) triggering a **phone-call flow** if your environment is configured for it
+
+> Note: Exact behavior depends on how you configured your assistant/tools in the scripts.
+
+---
+
+## Repository structure
+
+| Path | Description |
+|------|-------------|
+| `main.py` | Runs the agent locally (interactive/dev runner). |
+| `create_assistant.py` | Creates/registers the assistant (first-time setup). |
+| `upgrade_tools.py` | Updates the assistant’s tools/instructions after changes. |
+| `build_phone_call.py` | Builds the payload/config for a phone call workflow. |
+| `call_me.py` | Triggers a test call (if configured). |
+| `pyproject.toml` / `uv.lock` | Python dependencies + lockfile (uv workflow). |
+| `template.sh` | Convenience script (often used for env vars / shortcuts). |
 
 ---
 
 ## How it works (conceptual architecture)
 
 **Typical flow:**
-
 1. User asks to book/reschedule/cancel an appointment.
 2. Agent asks clarifying questions (date, time window, duration, purpose, phone/email).
 3. Agent validates constraints (hours, holidays, conflicts, timezones).
@@ -49,28 +51,9 @@ Use this repo as a foundation for an appointment-booking agent that can:
 ```mermaid
 flowchart LR
   U[User] --> A[Appointment Agent]
-  A --> V{Validate constraints}
-  V -->|OK| B[Book/Update Appointment]
-  V -->|Need info| U
-  B --> C[Confirmation Message]
-  B --> P[Optional: Phone Call Flow]
-
-## 🚀 Run it locally (copy-paste)
-
-### Prerequisites
-- Python 3.10+  
-- macOS / Linux / WSL (Windows PowerShell users can still follow, but easiest is WSL)
-
-### 1) Clone + install dependencies (uv recommended)
-
-```bash
-git clone https://github.com/muhammadharis9/Appointment-Agent.git
-cd Appointment-Agent
-
-# Install uv (fast python package manager)
-python -m pip install --upgrade pip
-pip install uv
-
-# Create virtual env + install dependencies from lockfile
-uv venv
-uv sync
+  A --> Q[Clarify details]
+  Q --> V{Validate constraints}
+  V -->|OK| B[Create/Update Appointment]
+  V -->|Need more info| Q
+  B --> C[Confirm to user]
+  B --> P[Optional: Phone call workflow]
